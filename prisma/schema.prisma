@@ -31,6 +31,7 @@ model Student {
  enrollments Enrollment[]
 }
 
+
 model StudentProfile {
  id Int @id @default(autoincrement())
  studentId Int @unique
@@ -46,6 +47,8 @@ model Department {
  // 1:N
  courses Course[]
 }
+
+
 model Course {
  id Int @id @default(autoincrement())
  code String @unique
@@ -58,6 +61,8 @@ model Course {
  // N:M explícita
  enrollments Enrollment[]
 }
+
+
 model Tag {
  id Int @id @default(autoincrement())
  name String @unique
@@ -70,6 +75,8 @@ enum EnrollmentStatus {
  DROPPED
  COMPLETED
 }
+
+
 model Enrollment {
  // N:M explícita: tabla puente con campos extra
  id Int @id @default(autoincrement())
@@ -83,10 +90,14 @@ model Enrollment {
  @@unique([studentId, courseId])
  @@index([courseId])
 }
+
+
+
 model User {
  id Int @id @default(autoincrement())
  email String @unique
  password String
  fullName String
+ social_url String?
  createdAt DateTime @default(now())
 }
